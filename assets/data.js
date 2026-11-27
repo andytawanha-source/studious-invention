@@ -1,0 +1,177 @@
+/* Nordhandel24 – catalog data + translations.
+   Replace PRODUCTS with a real feed later (JSON export, PIM, Shopify Storefront API, etc.). */
+
+window.NH = window.NH || {};
+
+NH.CATEGORIES = [
+  { id: "handy",      icon: "phone",   de: "Handy & Tablet",      en: "Phones & Tablets" },
+  { id: "smartwatch", icon: "watch",   de: "Smartwatches & Uhren", en: "Smartwatches" },
+  { id: "computer",   icon: "laptop",  de: "Computer",            en: "Computers" },
+  { id: "haushalt",   icon: "home",    de: "Haus & Freizeit",     en: "Home & Leisure" },
+  { id: "elektro",    icon: "plug",    de: "Elektroartikel",      en: "Electrical" },
+  { id: "gaming",     icon: "gamepad", de: "Gaming",              en: "Gaming" },
+  { id: "foto",       icon: "camera",  de: "Foto & Video",        en: "Photo & Video" },
+  { id: "audio",      icon: "audio",   de: "Audio & TV",          en: "Audio & TV" }
+];
+
+/* price/old in EUR incl. VAT. stock = units on hand */
+NH.PRODUCTS = [
+  { id: "p1001", cat: "handy", brand: "Nordtek", price: 24.99, old: 39.99, stock: 120, rating: 4.6, reviews: 312,
+    de: { name: "Schnellladegerät 65 W USB-C (GaN)", desc: "Kompaktes GaN-Ladegerät mit 2× USB-C und 1× USB-A. Lädt Laptop, Tablet und Smartphone gleichzeitig." },
+    en: { name: "65 W USB-C Fast Charger (GaN)", desc: "Compact GaN charger with 2× USB-C and 1× USB-A. Charges laptop, tablet and phone at the same time." } },
+  { id: "p1002", cat: "handy", brand: "Nordtek", price: 12.99, old: 19.99, stock: 340, rating: 4.4, reviews: 128,
+    de: { name: "Panzerglas Displayschutz (2er-Pack)", desc: "9H-Härte, blasenfreie Montage mit Anbringrahmen. Passend für gängige Modelle." },
+    en: { name: "Tempered Glass Screen Protector (2-pack)", desc: "9H hardness, bubble-free install with alignment frame. Fits popular models." } },
+  { id: "p1003", cat: "handy", brand: "Voltix", price: 29.95, old: 0, stock: 85, rating: 4.7, reviews: 204,
+    de: { name: "Powerbank 20.000 mAh mit Display", desc: "Lädt zwei Geräte gleichzeitig, 22,5 W Schnellladung, LED-Anzeige des Ladestands." },
+    en: { name: "20,000 mAh Power Bank with Display", desc: "Charges two devices at once, 22.5 W fast charging, LED battery level display." } },
+  { id: "p1004", cat: "handy", brand: "Tabula", price: 149.00, old: 199.00, stock: 22, rating: 4.3, reviews: 57,
+    de: { name: "Tablet 10,1\" Full HD, 64 GB", desc: "Ideal für Streaming, Lesen und Schule. Akku für bis zu 10 Stunden." },
+    en: { name: "10.1\" Full HD Tablet, 64 GB", desc: "Great for streaming, reading and school. Battery lasts up to 10 hours." } },
+
+  { id: "p2001", cat: "smartwatch", brand: "Pulsar", price: 59.00, old: 89.00, stock: 64, rating: 4.5, reviews: 421,
+    de: { name: "Smartwatch Fit Pro mit Pulsmesser", desc: "Herzfrequenz, Schlaf, SpO₂, 100+ Sportmodi. Wasserdicht nach IP68." },
+    en: { name: "Smartwatch Fit Pro with Heart Rate", desc: "Heart rate, sleep, SpO₂, 100+ sport modes. IP68 water resistant." } },
+  { id: "p2002", cat: "smartwatch", brand: "Pulsar", price: 14.99, old: 0, stock: 210, rating: 4.2, reviews: 88,
+    de: { name: "Silikon-Armband 22 mm, 3er-Set", desc: "Weiches, hautfreundliches Silikon mit Schnellwechsel-Stift." },
+    en: { name: "Silicone Strap 22 mm, set of 3", desc: "Soft, skin-friendly silicone with quick-release pins." } },
+  { id: "p2003", cat: "smartwatch", brand: "Kairos", price: 39.95, old: 54.95, stock: 41, rating: 4.4, reviews: 76,
+    de: { name: "Kinder-Smartwatch mit GPS", desc: "Standortanzeige, SOS-Taste und Anruffunktion für Eltern." },
+    en: { name: "Kids Smartwatch with GPS", desc: "Location tracking, SOS button and calling for parents." } },
+
+  { id: "p3001", cat: "computer", brand: "Keyon", price: 44.90, old: 64.90, stock: 75, rating: 4.6, reviews: 190,
+    de: { name: "Mechanische Tastatur RGB (DE-Layout)", desc: "Hot-swap-Schalter, RGB-Beleuchtung, deutsches QWERTZ-Layout." },
+    en: { name: "Mechanical RGB Keyboard (German layout)", desc: "Hot-swap switches, RGB lighting, German QWERTZ layout." } },
+  { id: "p3002", cat: "computer", brand: "Keyon", price: 19.99, old: 29.99, stock: 160, rating: 4.5, reviews: 233,
+    de: { name: "Kabellose Maus, leise Klicks", desc: "2,4 GHz + Bluetooth, bis zu 18 Monate Batterielaufzeit." },
+    en: { name: "Wireless Mouse, silent clicks", desc: "2.4 GHz + Bluetooth, up to 18 months battery life." } },
+  { id: "p3003", cat: "computer", brand: "Hubb", price: 34.99, old: 0, stock: 58, rating: 4.7, reviews: 142,
+    de: { name: "USB-C Hub 7-in-1 mit HDMI 4K", desc: "HDMI 4K, 3× USB 3.0, SD/microSD, 100 W Power Delivery." },
+    en: { name: "7-in-1 USB-C Hub with 4K HDMI", desc: "4K HDMI, 3× USB 3.0, SD/microSD, 100 W Power Delivery." } },
+  { id: "p3004", cat: "computer", brand: "Viewa", price: 129.00, old: 169.00, stock: 18, rating: 4.4, reviews: 61,
+    de: { name: "Monitor 24\" IPS, 100 Hz", desc: "Rahmenloses Design, Full HD, augenschonend dank Flicker-Free." },
+    en: { name: "24\" IPS Monitor, 100 Hz", desc: "Frameless design, Full HD, flicker-free for eye comfort." } },
+
+  { id: "p4001", cat: "haushalt", brand: "Lumo", price: 22.95, old: 34.95, stock: 96, rating: 4.5, reviews: 175,
+    de: { name: "LED-Lichterkette außen, 20 m", desc: "Warmweiß, wetterfest, mit Timer und 8 Lichtmodi." },
+    en: { name: "Outdoor LED String Lights, 20 m", desc: "Warm white, weatherproof, with timer and 8 light modes." } },
+  { id: "p4002", cat: "haushalt", brand: "Hjem", price: 79.00, old: 119.00, stock: 30, rating: 4.6, reviews: 98,
+    de: { name: "Heißluftfritteuse 5 L", desc: "Bis zu 80 % weniger Fett, 8 Programme, spülmaschinenfester Korb." },
+    en: { name: "5 L Air Fryer", desc: "Up to 80% less fat, 8 programs, dishwasher-safe basket." } },
+  { id: "p4003", cat: "haushalt", brand: "Hjem", price: 17.99, old: 0, stock: 140, rating: 4.3, reviews: 54,
+    de: { name: "Digitale Küchenwaage bis 10 kg", desc: "Präzise auf 1 g, Tara-Funktion, flaches Edelstahl-Design." },
+    en: { name: "Digital Kitchen Scale up to 10 kg", desc: "Accurate to 1 g, tare function, slim stainless design." } },
+
+  { id: "p5001", cat: "elektro", brand: "Voltix", price: 27.99, old: 39.99, stock: 88, rating: 4.5, reviews: 117,
+    de: { name: "Smarte WLAN-Steckdose, 4er-Pack", desc: "App- und Sprachsteuerung, Verbrauchsmessung, Zeitpläne." },
+    en: { name: "Smart Wi-Fi Plug, 4-pack", desc: "App and voice control, energy monitoring, schedules." } },
+  { id: "p5002", cat: "elektro", brand: "Voltix", price: 15.95, old: 0, stock: 200, rating: 4.4, reviews: 66,
+    de: { name: "Steckdosenleiste 6-fach mit USB", desc: "Überspannungsschutz, 2× USB-A, 1× USB-C, Schalter." },
+    en: { name: "6-way Power Strip with USB", desc: "Surge protection, 2× USB-A, 1× USB-C, switch." } },
+
+  { id: "p6001", cat: "gaming", brand: "Arcadia", price: 34.90, old: 49.90, stock: 70, rating: 4.6, reviews: 289,
+    de: { name: "Wireless Controller für PC & Konsole", desc: "Bluetooth, Vibration, bis zu 20 Std. Akkulaufzeit." },
+    en: { name: "Wireless Controller for PC & Console", desc: "Bluetooth, rumble, up to 20 h battery life." } },
+  { id: "p6002", cat: "gaming", brand: "Arcadia", price: 49.00, old: 69.00, stock: 44, rating: 4.5, reviews: 132,
+    de: { name: "Gaming-Headset 7.1 Surround", desc: "Geräuschunterdrückendes Mikrofon, weiche Ohrpolster, RGB." },
+    en: { name: "7.1 Surround Gaming Headset", desc: "Noise-cancelling mic, soft ear cushions, RGB." } },
+  { id: "p6003", cat: "gaming", brand: "Arcadia", price: 69.00, old: 0, stock: 15, rating: 4.7, reviews: 48,
+    de: { name: "Retro-Konsole mit 2 Controllern", desc: "Anschluss per HDMI, Plug & Play für das Wohnzimmer." },
+    en: { name: "Retro Console with 2 Controllers", desc: "HDMI connection, plug & play for the living room." } },
+
+  { id: "p7001", cat: "foto", brand: "Optiq", price: 89.00, old: 129.00, stock: 27, rating: 4.4, reviews: 73,
+    de: { name: "Action-Cam 4K mit Unterwassergehäuse", desc: "Bildstabilisierung, Weitwinkel, wasserdicht bis 30 m." },
+    en: { name: "4K Action Cam with Waterproof Case", desc: "Image stabilisation, wide angle, waterproof to 30 m." } },
+  { id: "p7002", cat: "foto", brand: "Optiq", price: 24.99, old: 34.99, stock: 110, rating: 4.5, reviews: 156,
+    de: { name: "Handy-Stativ mit Bluetooth-Auslöser", desc: "Ausziehbar bis 160 cm, als Selfie-Stick nutzbar." },
+    en: { name: "Phone Tripod with Bluetooth Remote", desc: "Extends to 160 cm, doubles as a selfie stick." } },
+
+  { id: "p8001", cat: "audio", brand: "Sonare", price: 39.99, old: 59.99, stock: 130, rating: 4.6, reviews: 512,
+    de: { name: "True Wireless Kopfhörer ANC", desc: "Aktive Geräuschunterdrückung, 30 Std. mit Ladecase." },
+    en: { name: "True Wireless Earbuds ANC", desc: "Active noise cancelling, 30 h with charging case." } },
+  { id: "p8002", cat: "audio", brand: "Sonare", price: 49.00, old: 0, stock: 62, rating: 4.5, reviews: 207,
+    de: { name: "Bluetooth-Lautsprecher, wasserdicht", desc: "Kräftiger Bass, IPX7, 16 Std. Laufzeit." },
+    en: { name: "Waterproof Bluetooth Speaker", desc: "Deep bass, IPX7, 16 h playtime." } },
+  { id: "p8003", cat: "audio", brand: "Sonare", price: 99.00, old: 149.00, stock: 12, rating: 4.3, reviews: 39,
+    de: { name: "Soundbar 2.1 mit Subwoofer", desc: "HDMI ARC, optisch, Bluetooth – mehr Kino im Wohnzimmer." },
+    en: { name: "2.1 Soundbar with Subwoofer", desc: "HDMI ARC, optical, Bluetooth – cinema sound at home." } }
+];
+
+NH.I18N = {
+  de: {
+    orderStatus: "Bestellstatus", returns: "Rücksendung", service: "Kundenservice",
+    cart: "Warenkorb", search: "Suche nach Produkten, Marken …", searchBtn: "Suchen",
+    campaign: "BLACK DEALS", campaignText: "Bis zu 40 % Rabatt – Rückgabe von Weihnachtsgeschenken bis 15. Januar",
+    usp1: "Kostenloser Versand", usp1s: "ab 29 € Bestellwert",
+    usp2: "14 Tage Widerrufsrecht", usp2s: "Einfache Rücksendung",
+    usp3: "Tausende zufriedene Kunden", usp3s: "Sicher einkaufen",
+    usp4: "Heute bestellt – schnell geliefert", usp4s: "Versand mit DHL",
+    heroTitle: "Elektronik, Zubehör & mehr – zu fairen Preisen",
+    heroSub: (n) => `Über ${n} Produkte auf Lager – sofort versandbereit`,
+    shopNow: "Jetzt entdecken", categories: "Beliebte Kategorien", deals: "Top-Angebote",
+    bestsellers: "Bestseller", newIn: "Neu im Sortiment", seeAll: "Alle anzeigen",
+    addToCart: "In den Warenkorb", added: "Hinzugefügt ✓", inStock: "Auf Lager", lowStock: (n) => `Nur noch ${n} Stück`,
+    reviews: "Bewertungen", inclVat: "inkl. MwSt., zzgl. Versand", save: "Sie sparen",
+    sort: "Sortieren", sortPop: "Beliebtheit", sortLow: "Preis aufsteigend", sortHigh: "Preis absteigend",
+    products: "Produkte", noResults: "Keine Produkte gefunden.", searchFor: "Suchergebnisse für",
+    home: "Startseite", qty: "Menge", remove: "Entfernen", subtotal: "Zwischensumme", shipping: "Versand",
+    free: "Kostenlos", total: "Gesamt", checkout: "Zur Kasse", emptyCart: "Ihr Warenkorb ist leer.",
+    continueShopping: "Weiter einkaufen", freeShipLeft: (x) => `Noch ${x} bis zum kostenlosen Versand`,
+    freeShipReached: "Sie erhalten kostenlosen Versand!",
+    checkoutNote: "Die Kasse wird mit dem Zahlungsanbieter verbunden (z. B. Stripe / Mollie / PayPal).",
+    aboutTitle: "NORDHANDEL24 – Technik, die Freude macht",
+    aboutText: "Bei Nordhandel24 finden Sie ein breites Sortiment an Elektronik, Zubehör und praktischen Alltagshelfern. Wir arbeiten mit ausgewählten Marken und Lieferanten zusammen, um Ihnen gute Qualität zum bestmöglichen Preis anzubieten. Schneller Versand, transparente Preise und ein persönlicher Kundenservice sind für uns selbstverständlich.",
+    newsletter: "Newsletter", newsletterText: "Exklusive Angebote direkt in Ihr Postfach.", email: "Ihre E-Mail-Adresse",
+    subscribe: "Anmelden", newsletterThanks: "Danke! Bitte bestätigen Sie Ihre Anmeldung per E-Mail.",
+    info: "Informationen", customer: "Kundenservice", payment: "Sichere Zahlung", shippingWith: "Versand mit",
+    impressum: "Impressum", agb: "AGB", widerruf: "Widerrufsrecht", datenschutz: "Datenschutz",
+    versand: "Versand & Zahlung", kontakt: "Kontakt", faq: "FAQ",
+    rights: "Alle Preise inkl. gesetzl. MwSt.", description: "Beschreibung", related: "Das könnte Ihnen auch gefallen",
+    delivery: "Lieferzeit 1–3 Werktage", secure: "Sichere Bezahlung", returns14: "14 Tage Widerrufsrecht",
+    cookieText: "Wir verwenden nur technisch notwendige Cookies bzw. lokalen Speicher (z. B. für den Warenkorb).",
+    ok: "Verstanden", menu: "Menü"
+  },
+  en: {
+    orderStatus: "Order status", returns: "Returns", service: "Customer service",
+    cart: "Cart", search: "Search products, brands …", searchBtn: "Search",
+    campaign: "BLACK DEALS", campaignText: "Up to 40% off – return Christmas gifts until 15 January",
+    usp1: "Free shipping", usp1s: "on orders from €29",
+    usp2: "14-day right of withdrawal", usp2s: "Easy returns",
+    usp3: "Thousands of happy customers", usp3s: "Shop with confidence",
+    usp4: "Order today – fast delivery", usp4s: "Shipped with DHL",
+    heroTitle: "Electronics, accessories & more – at fair prices",
+    heroSub: (n) => `${n}+ products in stock – ready to ship`,
+    shopNow: "Shop now", categories: "Popular categories", deals: "Top deals",
+    bestsellers: "Bestsellers", newIn: "New arrivals", seeAll: "See all",
+    addToCart: "Add to cart", added: "Added ✓", inStock: "In stock", lowStock: (n) => `Only ${n} left`,
+    reviews: "reviews", inclVat: "incl. VAT, plus shipping", save: "You save",
+    sort: "Sort", sortPop: "Popularity", sortLow: "Price: low to high", sortHigh: "Price: high to low",
+    products: "products", noResults: "No products found.", searchFor: "Search results for",
+    home: "Home", qty: "Qty", remove: "Remove", subtotal: "Subtotal", shipping: "Shipping",
+    free: "Free", total: "Total", checkout: "Checkout", emptyCart: "Your cart is empty.",
+    continueShopping: "Continue shopping", freeShipLeft: (x) => `${x} more for free shipping`,
+    freeShipReached: "You qualify for free shipping!",
+    checkoutNote: "Checkout will be connected to a payment provider (e.g. Stripe / Mollie / PayPal).",
+    aboutTitle: "NORDHANDEL24 – tech that makes you smile",
+    aboutText: "Nordhandel24 offers a wide range of electronics, accessories and handy everyday products. We work with selected brands and suppliers to bring you good quality at the best possible price – with fast shipping, transparent prices and personal customer service.",
+    newsletter: "Newsletter", newsletterText: "Exclusive deals straight to your inbox.", email: "Your email address",
+    subscribe: "Subscribe", newsletterThanks: "Thanks! Please confirm your subscription via email.",
+    info: "Information", customer: "Customer service", payment: "Secure payment", shippingWith: "Shipping with",
+    impressum: "Legal notice", agb: "Terms & Conditions", widerruf: "Right of withdrawal", datenschutz: "Privacy policy",
+    versand: "Shipping & payment", kontakt: "Contact", faq: "FAQ",
+    rights: "All prices incl. statutory VAT.", description: "Description", related: "You may also like",
+    delivery: "Delivery in 1–3 business days", secure: "Secure payment", returns14: "14-day right of withdrawal",
+    cookieText: "We only use technically necessary cookies / local storage (e.g. for the cart).",
+    ok: "Got it", menu: "Menu"
+  }
+};
+
+NH.SHOP = {
+  name: "Nordhandel24",
+  domain: "nordhandel24.de",
+  email: "service@nordhandel24.de",      // TODO: confirm mailbox
+  phone: "+49 (0) 000 000000",            // TODO: real number
+  freeShippingFrom: 29,
+  shippingCost: 4.95,
+  productCountLabel: "10.000"             // shown in hero
+};
